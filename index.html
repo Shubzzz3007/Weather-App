@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Weather Tracker</h1>
+            <div class="search-bar">
+                <input type="text" id="city-input" placeholder="Search city..." aria-label="Search city">
+                <button id="search-btn" aria-label="Search">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                </button>
+                <button id="location-btn" aria-label="Use current location">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg>
+                </button>
+            </div>
+        </header>
+
+        <main id="weather-display" class="hidden">
+            <section class="current-weather">
+                <div class="weather-header">
+                    <h2 id="city-name">City Name</h2>
+                    <p id="current-date">Date</p>
+                </div>
+                <div class="weather-main">
+                    <div class="temp-container">
+                        <span id="temperature">--</span><span class="unit">°C</span>
+                    </div>
+                    <div class="weather-icon-container" id="weather-icon">
+                        <!-- Icon will be injected here -->
+                    </div>
+                    <div class="condition" id="weather-condition">Condition</div>
+                </div>
+                <div class="weather-details">
+                    <div class="detail-card">
+                        <span class="label">Wind</span>
+                        <span class="value" id="wind-speed">-- km/h</span>
+                    </div>
+                    <div class="detail-card">
+                        <span class="label">Humidity</span>
+                        <span class="value" id="humidity">--%</span>
+                    </div>
+                    <div class="detail-card">
+                        <span class="label">Feels Like</span>
+                        <span class="value" id="feels-like">--°</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="forecast-section">
+                <h3>7-Day Forecast</h3>
+                <div class="forecast-container" id="forecast-container">
+                    <!-- Forecast items will be injected here -->
+                </div>
+            </section>
+        </main>
+
+        <div id="loading" class="hidden">
+            <div class="spinner"></div>
+            <p>Fetching weather data...</p>
+        </div>
+
+        <div id="error-message" class="hidden">
+            <p id="error-text">Error message here</p>
+        </div>
+    </div>
+    <script src="main.js" type="module"></script>
+</body>
+</html>
